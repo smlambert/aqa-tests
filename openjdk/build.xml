@@ -67,18 +67,6 @@
 		<!-- ============================================ -->
 		<echo if:set="user_repo_set">Using user specified repo and branch</echo>
 
-		<!-- On z/OS, convert https://github.ibm.com/ to git@github.ibm.com: -->
-		<condition property="user_repo_zos">
-			<and><isset property="user_repo_set"/><isset property="spec_is_zos"/></and>
-		</condition>
-		<loadresource property="JDK_REPO_SPECIFIC" if:set="user_repo_zos">
-			<propertyresource name="env.JDK_REPO"/>
-			<filterchain>
-				<tokenfilter>
-					<replaceregex pattern="https://github\.ibm\.com/" replace="git@github.ibm.com:"/>
-				</tokenfilter>
-			</filterchain>
-		</loadresource>
 		<property name="JDK_REPO_SPECIFIC" value="${env.JDK_REPO}" if:set="user_repo_set"/>
 
 		<!-- User repo + SHA: clone without depth, then checkout SHA -->
@@ -195,7 +183,7 @@
 		<property name="jdkName" value="openj9-openjdk-jdk${JDK_VERSION}" if:set="auto_repo_openj9"/>
 
 		<!-- regressionRepo for openj9 -->
-		<condition property="regressionRepo" value="git@github.ibm.com:runtimes/${jdkName}.git">
+		<condition property="regressionRepo" value="https://github.ibm.com/runtimes/${jdkName}.git">
 			<and>
 				<isset property="auto_repo_openj9"/>
 				<isset property="spec_is_zos"/>
