@@ -11,7 +11,7 @@ The following instructions may be used to run jckupdater.sh to make a JCK update
 
 ```
 JCK_VERSION - The JCK version for which the update is being performed (e.g. 8, 11, 12 etc)
-JCK_GIT_REPO - The JCK GIT repo to update.(e.g. git@github.ibm.com:runtimes/JCK8-unzipped.git)
+JCK_GIT_REPO - The JCK GIT repo to update.(e.g. https://github.ibm.com/runtimes/JCK8-unzipped.git)
 ARTIFACTORY_TOKEN - Artifactory token to download JCK resources from https://eu.artifactory.swg-devops.com/artifactory/jim-jck-generic-local
 ARTIFACTORY_DOWNLOAD_URL - Artifactory server URL to download JCK resources. Default value is https://eu.artifactory.swg-devops.com/artifactory/jim-jck-generic-local
 GIT_TOKEN - GIT user's API Token to create PR.

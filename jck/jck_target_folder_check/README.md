@@ -18,7 +18,7 @@ The jck_target_folder_check.sh script is used to cross-check if all second-level
 ```
 Sample input to run script
 ```
-$ jck_target_folder_check.sh git@github.ibm.com:runtimes/JCK21-unzipped.git <LOCAL_AQA_TESTS_REPO>
+$ jck_target_folder_check.sh https://github.ibm.com/runtimes/JCK21-unzipped.git <LOCAL_AQA_TESTS_REPO>
 ```
 
 # What the script does 

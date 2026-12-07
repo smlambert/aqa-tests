@@ -247,11 +247,11 @@ extract() {
 #Clone GIT branch.
 gitClone()
 {
-	echo "Checking out git@github.ibm.com:$GIT_USER/$JCK_REPO_NAME and reset to git@github.ibm.com:runtimes/$JCK_REPO_NAME main branch in dir $GIT_REPO"
+	echo "Checking out https://github.ibm.com/$GIT_USER/$JCK_REPO_NAME and reset to https://github.ibm.com/runtimes/$JCK_REPO_NAME main branch in dir $GIT_REPO"
 	cd $GIT_REPO
 	git init
-	git remote add origin git@github.ibm.com:$GIT_USER/"$JCK_REPO_NAME"
-	git remote add upstream git@github.ibm.com:runtimes/"$JCK_REPO_NAME"
+	git remote add origin https://github.ibm.com/$GIT_USER/"$JCK_REPO_NAME"
+	git remote add upstream https://github.ibm.com/runtimes/"$JCK_REPO_NAME"
 	git remote -v
 	git checkout -b $JCK_GIT_BRANCH
 	git fetch upstream main

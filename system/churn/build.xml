@@ -23,16 +23,13 @@
 	<property name="TEST" value="churn" />
 	<property name="DEST" value="${BUILD_ROOT}/system/churn" />
 	<property name="src" location="./churn" />
+	<property name="GIT_REPO" value="https://github.com/" />
 
 	<target name="THC.check">
 		<condition property="THCdir.exists">
 			<available file="churn" type="dir"/>
 		</condition>
 	</target>
-
-	<condition property="GIT_REPO" value="git@github.com:" else="https://github.com/">
-		<contains string="${SPEC}" substring="zos"/>
-	</condition>
 
 	<target name="getChurn" depends="THC.check" unless="THCdir.exists">
 		<exec executable="git" failonerror="true">
